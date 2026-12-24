@@ -42,7 +42,7 @@ const work = [
 ];
 
 // The resume lives in a Google Doc. Put its ID here (the part between /d/ and /edit) and the buttons hand out its latest version as a PDF.
-const resumeDoc = '';
+const resumeDoc = '1xhFKeJL1auXqKUXaZb0eqELoz7cimj9gbU0e627fjP8';
 const resumeLink = c => resumeDoc && `<a${c ? ` class="${c}"` : ''} href="https://docs.google.com/document/d/${resumeDoc}/export?format=pdf">Download resume</a>`;
 
 const page = ({ title, desc, body, home }) => `<!DOCTYPE html>
