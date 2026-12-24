@@ -19,13 +19,13 @@ export const signIn = figure(
     lanes: [[70, 'Browser', 34, 426], [480, 'API gateway', 34, 474], [880, 'Services', 34, 358]],
     loop: [30, 148, 900, 224, 92, 'Every request after that'],
     pills: [[480, 230, 216, 'Checks session and role'], [480, 428, 184, 'Cancels the session']],
-    msgs: [[70, 480, 76, 'Email and password'], [480, 70, 120, "A cookie that scripts can't read"], [70, 480, 214, 'Request, with the cookie'], [480, 880, 304, 'Request, with who it came from'], [880, 480, 346, 'Response'], [480, 70, 346, 'Response'], [70, 480, 412, 'Signs out']],
+    msgs: [[70, 480, 76, 'Email and password'], [480, 70, 120, 'An HttpOnly cookie'], [70, 480, 214, 'Request, with the cookie'], [480, 880, 304, 'Request, with who it came from'], [880, 480, 346, 'Response'], [480, 70, 346, 'Response'], [70, 480, 412, 'Signs out']],
   }),
   seq(false, 340, 446, {
     lanes: [[26, 'Browser', 28, 396], [170, 'Gateway', 28, 438], [314, 'Services', 28, 340]],
     loop: [6, 128, 328, 220, 40, 'Every request after that'],
     pills: [[170, 216, 92, 'Checks it'], [170, 398, 130, 'Cancels session']],
-    msgs: [[26, 170, 68, 'Email and password'], [170, 26, 114, "Cookie scripts|can't read"], [26, 170, 204, 'Request, with|the cookie'], [170, 314, 290, 'Request, with|who it came from'], [314, 170, 330, 'Response'], [170, 26, 330, 'Response'], [26, 170, 384, 'Signs out']],
+    msgs: [[26, 170, 68, 'Email and password'], [170, 26, 114, 'HttpOnly|cookie'], [26, 170, 204, 'Request, with|the cookie'], [170, 314, 290, 'Request, with|who it came from'], [314, 170, 330, 'Response'], [170, 26, 330, 'Response'], [26, 170, 384, 'Signs out']],
   }),
   "One session, from signing in to signing out.");
 
@@ -44,7 +44,7 @@ export const network = figure(
   'What gets in, what goes out and what is blocked.');
 
 // Steps in a row, or down the page on a phone. A ring is a person, a dot is a machine.
-export const steps = list => `<ol class="steps">${list.map(([b, who, t]) => `<li${who === 'Developer' ? ' class="p"' : ''}><b>${b}</b><i>${who}</i><span>${t}</span></li>`).join('')}</ol>`;
+export const steps = list => `<ol class="steps">${list.map(([b, who, t]) => `<li${who === 'Developer' || who === 'Person' ? ' class="p"' : ''}><b>${b}</b><i>${who}</i><span>${t}</span></li>`).join('')}</ol>`;
 
 // Skill IQ's own picture: two products on one engine. The interviewer ends in a report, the coach goes round again.
 const wave = `<svg class="wv" viewBox="0 0 108 28" aria-hidden="true">${[10, 20, 14, 24, 12, 26, 16, 22, 8, 18, 24, 12].map((h, i) => `<path class="wave" style="--i:${i}" d="M${5 + 9 * i} ${14 - h / 2}v${h}"/>`).join('')}</svg>`;
@@ -60,11 +60,11 @@ export const iq = `<div class="iq">${side('in', 'AI Interviewer', 'Runs any kind
   ['Case study', 'The AI asks', 'Sales fell last quarter. Where do you start?'],
 ], 'Candidate', `<p class="rh"><b>Report</b><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M8 14.500l4 4 8-9"/></svg></p>
     ${[['Communication', 84], ['Reasoning', 66], ['Knowledge', 75]].map(([t, v]) => `<p class="mk"><span>${t}</span><i style="--w:${v}%"></i></p>`).join('')}
-    <p class="ft">Then a person decides</p>`)}${side('co', 'AI Coach', 'Trains employees through practice', [
+    <p class="ft">Then a person decides</p>`)}${side('co', 'AI Coach', 'Trains employees through role-play', [
   ['Sales pitch', 'The AI plays a customer', 'Another company is cheaper. Why choose you?'],
   ['Complaint', 'The AI plays a customer', 'This is the third time I have called.'],
   ['Patient care', 'The AI plays a patient', 'Why do I need another blood test?'],
 ], 'Employee', `<p class="rh"><b>Progress</b></p>
     <div class="tries"><u>Ready</u>${[['1st try', 34], ['2nd try', 56], ['3rd try', 88]].map(([t, v]) => `<p><i style="--h:${v}%"></i><span>${t}</span></p>`).join('')}</div>
     <p class="ft"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 10a6.500 6.500 0 1 1-2-4.700M15 2v3.800h-3.800"/></svg>Feedback, then another try</p>`)}
-  <div class="base"><b>One engine runs both</b><ol><li>Asks</li><li>Listens</li><li>Follows up</li><li>Scores</li></ol></div></div>`.replace(/(\.\d)00/g, '$1');
+  <div class="base"><b>One platform, many possibilities</b><ol><li>Asks</li><li>Listens</li><li>Follows up</li><li>Scores</li></ol></div></div>`.replace(/(\.\d)00/g, '$1');

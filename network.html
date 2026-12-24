@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A private AWS network, by Manche Umesh</title>
-<meta name="description" content="Services and databases stay off the public internet, and key outside services accept only one address.">
+<meta name="description" content="Services and databases run in private subnets, and calls to key outside services go through a self-hosted VPN with a static IP.">
 <meta property="og:title" content="A private AWS network, by Manche Umesh">
-<meta property="og:description" content="Services and databases stay off the public internet, and key outside services accept only one address.">
+<meta property="og:description" content="Services and databases run in private subnets, and calls to key outside services go through a self-hosted VPN with a static IP.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2452d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="harness.css">
 <script src="harness.js" defer></script>
-<script src="site.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -27,15 +28,12 @@
   </nav>
 </header>
 
-<main class="case">
-  <h1>A private AWS network</h1>
-  <p class="line">Services and databases stay off the public internet, and key outside services accept only one address.</p>
+<main class="case duo">
+  <div class="lead"><h1>A private AWS network</h1><p>An AWS network where services and databases run in private subnets, and calls to key outside services go through a self-hosted VPN. That keeps the attack surface small.</p><p>I led the work, starting with a review of the full infrastructure.</p></div>
   <div class="stage"><div class="art network" aria-hidden="true"><svg viewBox="0 0 560 320" aria-hidden="true"><rect x="104" y="40" width="240" height="240" rx="44" fill="#0a3b49" stroke="#8ad3d6" stroke-width="3"/><path d="M288 160H420M420 160L516 70M420 160H516M420 160L516 250" stroke="#8ad3d6" stroke-width="3" fill="none"/><circle cx="160" cy="96" r="17" fill="#c8f0ed"/><circle cx="160" cy="160" r="17" fill="#c8f0ed"/><circle cx="160" cy="224" r="17" fill="#c8f0ed"/><circle cx="224" cy="96" r="17" fill="#c8f0ed"/><circle cx="224" cy="160" r="17" fill="#c8f0ed"/><circle cx="224" cy="224" r="17" fill="#c8f0ed"/><circle cx="288" cy="96" r="17" fill="#c8f0ed"/><circle cx="288" cy="160" r="17" fill="#c8f0ed"/><circle cx="288" cy="224" r="17" fill="#c8f0ed"/><circle class="pulse" r="6" fill="#fff" style="offset-path:path('M288 160H420L516 70');--t:0s"/><circle class="pulse" r="6" fill="#fff" style="offset-path:path('M288 160H420H516');--t:1.3s"/><circle class="pulse" r="6" fill="#fff" style="offset-path:path('M288 160H420L516 250');--t:2.6s"/><circle cx="420" cy="160" r="27" fill="#f2452d"/><circle cx="516" cy="70" r="17" fill="#0d4a5a" stroke="#c8f0ed" stroke-width="3"/><circle cx="516" cy="160" r="17" fill="#0d4a5a" stroke="#c8f0ed" stroke-width="3"/><circle cx="516" cy="250" r="17" fill="#0d4a5a" stroke="#c8f0ed" stroke-width="3"/><circle class="knock" cx="82" cy="84" r="9" fill="#8ad3d6" style="--t:0s"/><circle class="knock" cx="82" cy="142" r="9" fill="#8ad3d6" style="--t:1.7s"/><circle class="knock" cx="82" cy="196" r="9" fill="#8ad3d6" style="--t:0.8s"/><circle class="knock" cx="82" cy="244" r="9" fill="#8ad3d6" style="--t:2.5s"/></svg></div></div>
-  <article><p>An AWS setup where services and databases have no public address of their own, so there is less for an attacker to reach.</p>
-  <h2>What it does</h2>
-  <ul class="can"><li><b>Keeps servers off the internet</b><span>Services and databases sit in private subnets, with no route in from outside.</span></li><li><b>Gives web traffic one way in</b><span>A shared load balancer handles HTTPS, checks that services are healthy and passes requests inside.</span></li><li><b>Limits who can talk to whom</b><span>Security groups decide which machines can connect, and on which ports.</span></li><li><b>Makes a leaked key less useful</b><span>MongoDB Atlas, Redis and OpenAI accept connections from one static IP only.</span></li></ul>
-  <h2>How it works</h2>
-  <p>A request from a browser stops at the load balancer, which passes it to a service inside. When a service calls MongoDB Atlas, Redis or OpenAI, the call leaves through a VPN with one fixed address.</p>
+  <article>
+  <h2 id="how">How it works</h2>
+  <p>A request from a browser stops at the load balancer, which passes it to a service inside. When a service calls MongoDB Atlas, Redis or OpenAI, the call leaves through a self-hosted VPN with a static IP.</p>
   <figure><svg class="wide" viewBox="0 0 960 380" role="img" aria-labelledby="cap"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="tip" d="M0 0.5L10 5L0 9.5z"/></marker></defs><rect class="zone" x="300" y="30" width="390" height="330" rx="28"/><text class="big" x="505" y="66">Private subnets</text>
     <g class="msg"><path d="M130 140H223"/><path d="M375 140H428"/><path d="M582 140H613"/><path d="M507 168V256"/><path d="M765 140L828 82"/><path d="M765 140H828"/><path d="M765 140L828 198"/><path class="cut" d="M130 285H282"/></g>
     <g class="box "><rect x="10" y="114" width="120" height="52" rx="17.333333333333332"/><text x="70" y="145">People</text></g><g class="box gate"><rect x="225" y="112" width="150" height="56" rx="18.666666666666668"/><text x="300" y="145">Load balancer</text></g><g class="box "><rect x="430" y="112" width="150" height="56" rx="18.666666666666668"/><text x="505" y="145">Services</text></g><g class="box "><rect x="430" y="257" width="150" height="56" rx="18.666666666666668"/><text x="505" y="290">Databases</text></g><g class="box gate"><rect x="615" y="112" width="150" height="56" rx="18.666666666666668"/><text x="690" y="145">VPN, one IP</text></g><g class="box "><rect x="10" y="259" width="120" height="52" rx="17.333333333333332"/><text x="70" y="290">Direct access</text></g>
@@ -46,10 +44,13 @@
   <h3>Nothing to connect to from outside</h3>
   <p>A private subnet has no route in from the internet. Someone who learns a database’s address, or even its password, still can’t connect to it from outside.</p>
   <h3>One front door</h3>
-  <p>Services don’t open ports of their own. They can be reached only from inside the cluster or through the load balancer, which turns plain HTTP into HTTPS on the way in.</p>
-  <h3>One address on the way out</h3>
-  <p>MongoDB Atlas, Redis and OpenAI run outside the network, so a leaked key would normally work from anywhere. Here it works only from the VPN’s address. That covers the most ordinary kind of leak, a key that ends up in the wrong place.</p>
-  <p class="with"><b>Built with</b> VPC, EC2, RDS, Application Load Balancer, security groups, VPN with a static IP, Kubernetes</p>
+  <p>Services don’t open ports of their own. They can be reached only from inside the cluster or through a shared load balancer, which turns plain HTTP into HTTPS and runs health checks.</p>
+  <h3>Rules between machines</h3>
+  <p>Security groups decide which machines can connect to each other, and on which ports.</p>
+  <h3>One VPN on the way out</h3>
+  <p>MongoDB Atlas, Redis and OpenAI run outside the network, so a leaked key would normally work from anywhere. Here it works only from the VPN’s IP.</p>
+  
+  <p class="with"><b>Built with</b> VPC, EC2, RDS, Application Load Balancer, security groups, Self-hosted VPN with a static IP, Kubernetes</p>
   </article>
   <a class="next" href="sign-in.html"><span>Next</span><strong>A safer sign-in</strong></a>
 </main>

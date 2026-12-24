@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A safer sign-in, by Manche Umesh</title>
-<meta name="description" content="Login tokens stay out of reach of scripts on the page, and signing out really ends the session.">
+<meta name="description" content="The login token sits in an HttpOnly cookie, out of reach of scripts, and signing out revokes the session on the server.">
 <meta property="og:title" content="A safer sign-in, by Manche Umesh">
-<meta property="og:description" content="Login tokens stay out of reach of scripts on the page, and signing out really ends the session.">
+<meta property="og:description" content="The login token sits in an HttpOnly cookie, out of reach of scripts, and signing out revokes the session on the server.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2452d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="harness.css">
 <script src="harness.js" defer></script>
-<script src="site.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -27,24 +28,24 @@
   </nav>
 </header>
 
-<main class="case">
-  <h1>A safer sign-in</h1>
-  <p class="line">Login tokens stay out of reach of scripts on the page, and signing out really ends the session.</p>
+<main class="case duo">
+  <div class="lead"><h1>A safer sign-in</h1><p>Cookie-based sign-in for Skill IQ, designed after a penetration test.</p><p>I redesigned the authentication.</p></div>
   <div class="stage"><div class="art sign-in" aria-hidden="true"><svg viewBox="0 0 560 320" aria-hidden="true"><circle class="ring" cx="64" cy="122" r="23" pathLength="100" style="--i:0;--a:0deg"/><circle class="ring" cx="136" cy="122" r="23" pathLength="100" style="--i:1;--a:67deg"/><circle class="ring" cx="208" cy="122" r="23" pathLength="100" style="--i:2;--a:134deg"/><circle class="ring" cx="280" cy="122" r="23" pathLength="100" style="--i:3;--a:201deg"/><circle class="ring" cx="352" cy="122" r="23" pathLength="100" style="--i:4;--a:268deg"/><circle class="ring" cx="424" cy="122" r="23" pathLength="100" style="--i:5;--a:335deg"/><circle class="ring" cx="496" cy="122" r="23" pathLength="100" style="--i:6;--a:42deg"/><circle class="ring" cx="64" cy="198" r="23" pathLength="100" style="--i:7;--a:109deg"/><circle class="ring" cx="136" cy="198" r="23" pathLength="100" style="--i:8;--a:176deg"/><circle class="ring" cx="208" cy="198" r="23" pathLength="100" style="--i:9;--a:243deg"/><circle class="ring" cx="280" cy="198" r="23" pathLength="100" style="--i:10;--a:310deg"/><circle class="ring" cx="352" cy="198" r="23" pathLength="100" style="--i:11;--a:17deg"/><circle class="ring" cx="424" cy="198" r="23" pathLength="100" style="--i:12;--a:84deg"/><circle class="ring" cx="496" cy="198" r="23" pathLength="100" style="--i:13;--a:151deg"/></svg></div></div>
-  <article><p>A new way of signing in to Skill IQ, designed after a penetration test. It covers 11 backend services and 7 web apps, and all 14 confirmed findings are closed.</p>
-  <h2>What it does</h2>
-  <ul class="can"><li><b>Hides the token from the page</b><span>It lives in an HttpOnly cookie, which scripts can’t read.</span></li><li><b>Refuses requests from other sites</b><span>The cookie is sent only from our own site, so another page can’t use it.</span></li><li><b>Moves people between apps</b><span>The next app gets a code that works once and soon expires, never the token.</span></li><li><b>Ends the session for real</b><span>Signing out cancels it on the server, so a copied token stops working.</span></li></ul>
-  <h2>How it works</h2>
+  <article>
+  <h2 id="how">How it works</h2>
   <p>The browser holds the cookie and sends it with every request. The gateway checks it, then tells the service inside who is asking.</p>
-  <figure><svg class="wide" viewBox="0 0 960 486" role="img" aria-labelledby="cap"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="tip" d="M0 0.5L10 5L0 9.5z"/></marker></defs><path class="life" d="M70 34V426M480 34V474M880 34V358"/><rect class="loop" x="30" y="148" width="900" height="224" rx="18"/><g class="heads"><text x="70" y="18">Browser</text><text x="480" y="18">API gateway</text><text x="880" y="18">Services</text></g><text class="lab" x="92" y="174">Every request after that</text><g class="step"><rect x="372" y="230" width="216" height="34" rx="17"/><text x="480" y="252.5">Checks session and role</text><rect x="388" y="428" width="184" height="34" rx="17"/><text x="480" y="450.5">Cancels the session</text></g><g class="msg"><path d="M70 76H478"/><text x="275" y="66">Email and password</text><path d="M480 120H72"/><text x="275" y="110">A cookie that scripts can’t read</text><path d="M70 214H478"/><text x="275" y="204">Request, with the cookie</text><path d="M480 304H878"/><text x="680" y="294">Request, with who it came from</text><path d="M880 346H482"/><text x="680" y="336">Response</text><path d="M480 346H72"/><text x="275" y="336">Response</text><path d="M70 412H478"/><text x="275" y="402">Signs out</text></g></svg><svg class="narrow" viewBox="0 0 340 446" role="img" aria-labelledby="cap"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0.5L10 5L0 9.5z"/></marker></defs><path class="life" d="M26 28V396M170 28V438M314 28V340"/><rect class="loop" x="6" y="128" width="328" height="220" rx="14"/><g class="heads"><text x="0" y="14" class="s">Browser</text><text x="170" y="14">Gateway</text><text x="340" y="14" class="e">Services</text></g><text class="lab" x="40" y="150">Every request after that</text><g class="step"><rect x="124" y="216" width="92" height="30" rx="17"/><text x="170" y="235.5">Checks it</text><rect x="105" y="398" width="130" height="30" rx="17"/><text x="170" y="417.5">Cancels session</text></g><g class="msg"><path d="M26 68H168"/><text x="98" y="58">Email and password</text><path d="M170 114H28"/><text x="98" y="87">Cookie scripts</text><text x="98" y="104">can’t read</text><path d="M26 204H168"/><text x="98" y="177">Request, with</text><text x="98" y="194">the cookie</text><path d="M170 290H312"/><text x="242" y="263">Request, with</text><text x="242" y="280">who it came from</text><path d="M314 330H172"/><text x="242" y="320">Response</text><path d="M170 330H28"/><text x="98" y="320">Response</text><path d="M26 384H168"/><text x="98" y="374">Signs out</text></g></svg><figcaption id="cap">One session, from signing in to signing out.</figcaption></figure>
-  <h3>Why it changed</h3>
-  <p>Login tokens used to sit in the browser’s local storage, where any script on the page could read them, including one injected through an XSS hole. They also travelled in links between apps, and links end up in histories and logs.</p>
+  <figure><svg class="wide" viewBox="0 0 960 486" role="img" aria-labelledby="cap"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="tip" d="M0 0.5L10 5L0 9.5z"/></marker></defs><path class="life" d="M70 34V426M480 34V474M880 34V358"/><rect class="loop" x="30" y="148" width="900" height="224" rx="18"/><g class="heads"><text x="70" y="18">Browser</text><text x="480" y="18">API gateway</text><text x="880" y="18">Services</text></g><text class="lab" x="92" y="174">Every request after that</text><g class="step"><rect x="372" y="230" width="216" height="34" rx="17"/><text x="480" y="252.5">Checks session and role</text><rect x="388" y="428" width="184" height="34" rx="17"/><text x="480" y="450.5">Cancels the session</text></g><g class="msg"><path d="M70 76H478"/><text x="275" y="66">Email and password</text><path d="M480 120H72"/><text x="275" y="110">An HttpOnly cookie</text><path d="M70 214H478"/><text x="275" y="204">Request, with the cookie</text><path d="M480 304H878"/><text x="680" y="294">Request, with who it came from</text><path d="M880 346H482"/><text x="680" y="336">Response</text><path d="M480 346H72"/><text x="275" y="336">Response</text><path d="M70 412H478"/><text x="275" y="402">Signs out</text></g></svg><svg class="narrow" viewBox="0 0 340 446" role="img" aria-labelledby="cap"><defs><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0.5L10 5L0 9.5z"/></marker></defs><path class="life" d="M26 28V396M170 28V438M314 28V340"/><rect class="loop" x="6" y="128" width="328" height="220" rx="14"/><g class="heads"><text x="0" y="14" class="s">Browser</text><text x="170" y="14">Gateway</text><text x="340" y="14" class="e">Services</text></g><text class="lab" x="40" y="150">Every request after that</text><g class="step"><rect x="124" y="216" width="92" height="30" rx="17"/><text x="170" y="235.5">Checks it</text><rect x="105" y="398" width="130" height="30" rx="17"/><text x="170" y="417.5">Cancels session</text></g><g class="msg"><path d="M26 68H168"/><text x="98" y="58">Email and password</text><path d="M170 114H28"/><text x="98" y="87">HttpOnly</text><text x="98" y="104">cookie</text><path d="M26 204H168"/><text x="98" y="177">Request, with</text><text x="98" y="194">the cookie</text><path d="M170 290H312"/><text x="242" y="263">Request, with</text><text x="242" y="280">who it came from</text><path d="M314 330H172"/><text x="242" y="320">Response</text><path d="M170 330H28"/><text x="98" y="320">Response</text><path d="M26 384H168"/><text x="98" y="374">Signs out</text></g></svg><figcaption id="cap">One session, from signing in to signing out.</figcaption></figure>
+  <h3>Keeping the token out of reach</h3>
+  <p>The JWT lives in an HttpOnly cookie. The page’s own code never sees it, so a script injected through an XSS hole has nothing to steal. The token never appears in a link either, so it can’t end up in a browser’s history or a log.</p>
   <h3>Making the cookie safe</h3>
-  <p>Browsers restrict cookies that come from a different site, so the API gateway runs on the product’s own domain. It also refuses any change that comes from an address it doesn’t know.</p>
+  <p>The cookie is marked SameSite, so a browser sends it only with requests from the product’s own site. That blocks CSRF attacks. To make it work, the API gateway runs on the product’s own domain. It also refuses any change that comes from an address it doesn’t know.</p>
   <h3>Moving between apps</h3>
-  <p>Skill IQ is several web apps. When someone moves to another one, that app swaps a one-time code for its own cookie. Partner systems sign requests with their own private key, so neither side has to share a secret.</p>
+  <p>Skill IQ is several web apps. When someone moves to another one, that app swaps a short-lived, one-time code for its own cookie. Partner systems sign requests with their own private key, so neither side has to share a secret.</p>
+  <h3>Signing out</h3>
+  <p>Signing out revokes the session on the server, not just in the browser, so a copied token stops working.</p>
   <h3>Beyond sign-in</h3>
-  <p>The same release limits which sites can call the API, checks what’s really inside an uploaded file instead of trusting its name, and adds a content security policy to the web apps.</p>
+  <p>The API accepts calls only from approved sites, uploaded files are checked by their content and not their name, and the web apps have a content security policy.</p>
+  
   <p class="with"><b>Built with</b> JWT, HttpOnly cookies, API gateway, Redis, VAPT remediation, XSS and CSRF protection</p>
   </article>
   <a class="next" href="harness.html"><span>Next</span><strong>An agent harness that builds its own tools</strong></a>

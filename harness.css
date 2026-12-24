@@ -90,3 +90,4 @@
   .hx-build { --w: 87%; --z: 40px; } .hx-build b { font-size: 14.5px; } .hx-build span { font-size: 13px; }
   .hx-h2::after { left: calc(87% * .875 - 2.5px); } .hx .hx-side > .hx-h2 { padding-right: 28%; }
 }
+@media (max-width: 350px) { .hx-build b { font-size: 12.5px; letter-spacing: -.02em; } .hx-build span { font-size: 11px; } }

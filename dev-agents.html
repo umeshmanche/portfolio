@@ -8,14 +8,15 @@
 <meta property="og:title" content="Agents for bugs and testing, by Manche Umesh">
 <meta property="og:description" content="One traces a bug through 45 repos and plans the fix. The other plans and runs the tests for a new feature.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2452d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="harness.css">
 <script src="harness.js" defer></script>
-<script src="site.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -27,24 +28,22 @@
   </nav>
 </header>
 
-<main class="case">
-  <h1>Agents for bugs and testing</h1>
-  <p class="line">One traces a bug through 45 repos and plans the fix. The other plans and runs the tests for a new feature.</p>
+<main class="case duo">
+  <div class="lead"><h1>Agents for bugs and testing</h1><p>Two agents for developers, built into the harness. One finds the root cause of a bug and plans the fix. The other plans and runs the tests for a new feature. They work on cloned repos and the staging environment, never production.</p><p>I designed and built both.</p></div>
   <div class="stage"><div class="art dev-agents" aria-hidden="true"><svg viewBox="0 0 560 320" aria-hidden="true"><circle cx="56" cy="48" r="13" fill="#e79d1c"/><circle cx="56" cy="104" r="13" fill="#e79d1c"/><circle cx="56" cy="160" r="13" fill="#e79d1c"/><circle cx="56" cy="272" r="13" fill="#e79d1c"/><circle cx="120" cy="48" r="13" fill="#e79d1c"/><circle cx="120" cy="104" r="13" fill="#e79d1c"/><circle cx="120" cy="160" r="13" fill="#e79d1c"/><circle cx="120" cy="216" r="13" fill="#e79d1c"/><circle cx="120" cy="272" r="13" fill="#e79d1c"/><circle cx="184" cy="48" r="13" fill="#e79d1c"/><circle cx="184" cy="160" r="13" fill="#e79d1c"/><circle cx="184" cy="272" r="13" fill="#e79d1c"/><circle cx="248" cy="48" r="13" fill="#e79d1c"/><circle cx="248" cy="104" r="13" fill="#e79d1c"/><circle cx="248" cy="160" r="13" fill="#e79d1c"/><circle cx="248" cy="216" r="13" fill="#e79d1c"/><circle cx="248" cy="272" r="13" fill="#e79d1c"/><circle cx="312" cy="48" r="13" fill="#e79d1c"/><circle cx="312" cy="104" r="13" fill="#e79d1c"/><circle cx="312" cy="160" r="13" fill="#e79d1c"/><circle cx="312" cy="216" r="13" fill="#e79d1c"/><circle cx="312" cy="272" r="13" fill="#e79d1c"/><circle cx="376" cy="48" r="13" fill="#e79d1c"/><circle cx="376" cy="160" r="13" fill="#e79d1c"/><circle cx="376" cy="272" r="13" fill="#e79d1c"/><circle cx="440" cy="48" r="13" fill="#e79d1c"/><circle cx="440" cy="104" r="13" fill="#e79d1c"/><circle cx="440" cy="160" r="13" fill="#e79d1c"/><circle cx="440" cy="272" r="13" fill="#e79d1c"/><circle cx="504" cy="48" r="13" fill="#e79d1c"/><circle cx="504" cy="104" r="13" fill="#e79d1c"/><circle cx="504" cy="160" r="13" fill="#e79d1c"/><circle cx="504" cy="216" r="13" fill="#e79d1c"/><circle cx="504" cy="272" r="13" fill="#e79d1c"/><path class="trace" pathLength="100" d="M56 216L184 216L184 104L376 104L376 216L440 216" fill="none" stroke="#3a2500" stroke-width="6" stroke-linejoin="round"/><circle cx="56" cy="216" r="15" fill="#3a2500"/><circle cx="184" cy="216" r="15" fill="#3a2500"/><circle cx="184" cy="104" r="15" fill="#3a2500"/><circle cx="376" cy="104" r="15" fill="#3a2500"/><circle cx="376" cy="216" r="15" fill="#3a2500"/><circle cx="440" cy="216" r="15" fill="#e79d1c"/><circle class="found" cx="440" cy="216" r="25" fill="#f2452d"/></svg></div></div>
-  <article><p>Two agents for developers, built into the harness. They work from copies of the code and from staging, never production.</p>
-  <h2>What they can do</h2>
-  <ul class="can"><li><b>Find the cause of a bug</b><span>The bug agent follows the code from one service to the next.</span></li><li><b>Plan the fix</b><span>The plan gives the cause, the evidence, the files to change and the risks.</span></li><li><b>Back up every claim</b><span>Each file, line and quote in a plan is checked against the real code.</span></li><li><b>Plan tests from a pull request</b><span>The developer corrects the plan in the chat, and nothing runs until they press start.</span></li><li><b>Test in three ways</b><span>In a real browser, through the API or as unit tests.</span></li><li><b>Judge from evidence</b><span>A second model call grades browser and API tests from what was really on screen and sent.</span></li></ul>
-  <h2>How it works</h2>
+  <article>
+  <h2 id="how">How it works</h2>
   <h3>Planning a fix</h3>
-  <ol class="steps"><li class="p"><b>Describe the bug</b><i>Developer</i><span>A paragraph, in their own words</span></li><li><b>Pull out the clues</b><i>Small model</i><span>Who, where and what the error said</span></li><li><b>Trace the code</b><i>Agent</i><span>It can read, but has no tool that writes</span></li><li><b>Check the plan</b><i>Code</i><span>Every quoted line has to be there</span></li><li class="p"><b>Make the fix</b><i>Developer</i><span>With the cause and evidence in hand</span></li></ol>
-  <p>The agent starts from what’s already known: the code behind the failing endpoint, the clues, and earlier plans for the same service. It writes down a hypothesis, then looks for the lines that confirm it. When the code says otherwise, it drops the idea and forms another.</p>
-  <p>Models can cite code that isn’t there, so ordinary code opens every file a plan mentions and checks each line and quote. A plan that fails goes back to the agent with the list of problems. Each run has a cost cap.</p>
+  <ol class="steps"><li class="p"><b>Describe the bug</b><i>Developer</i><span>A paragraph in natural language</span></li><li><b>Pull out the clues</b><i>Small model</i><span>Who, where and what the error said</span></li><li><b>Trace the code</b><i>Agent</i><span>It can read, but has no tool that writes</span></li><li><b>Check the plan</b><i>Code</i><span>Every quoted line has to be there</span></li><li class="p"><b>Make the fix</b><i>Developer</i><span>With the cause and evidence in hand</span></li></ol>
+  <p>The agent starts from what’s already known: the code behind the failing endpoint, the clues, and earlier plans for the same service. It writes down a hypothesis, then looks for the lines that confirm it. When the code says otherwise, it drops the idea and forms another. The finished plan gives the root cause, the evidence, the files to change and the risks.</p>
+  <p>Models can hallucinate code, so a deterministic check opens every file a plan mentions and compares each line and quote. A plan that fails goes back to the agent with the list of problems. Each run has a cost cap.</p>
   <h3>Testing a feature</h3>
-  <ol class="steps"><li class="p"><b>Share the change</b><i>Developer</i><span>Links to the pull requests</span></li><li><b>Plan the tests</b><i>Agent</i><span>The developer corrects it in the chat</span></li><li class="p"><b>Press start</b><i>Developer</i><span>Nothing runs before this</span></li><li><b>Run each case</b><i>Agent</i><span>On staging or a copy of the code</span></li><li><b>Judge the result</b><i>Second model call</i><span>From the evidence, not the tester</span></li></ol>
-  <p><b>In a browser,</b> it clicks through staging like a person would. The harness signs in first, so the model never sees a password. If the agent goes in circles, the harness searches the code for how to reach the screen and tells it.</p>
+  <ol class="steps"><li class="p"><b>Share the change</b><i>Developer</i><span>Links to the pull requests</span></li><li><b>Plan the tests</b><i>Agent</i><span>The developer corrects it in the chat</span></li><li class="p"><b>Approve the plan</b><i>Developer</i><span>Nothing runs before this</span></li><li><b>Run each case</b><i>Agent</i><span>On staging or a cloned repo</span></li><li><b>Judge the result</b><i>Second model call</i><span>From the evidence, not the tester</span></li></ol>
+  <p><b>In a browser,</b> it clicks through the app on staging. The harness signs in first, so the model never sees a password. If the agent goes in circles, the harness searches the code for how to reach the screen and tells it.</p>
   <p><b>Through the API,</b> it sends real requests to staging and checks what comes back.</p>
-  <p><b>As unit tests,</b> up to four agents work side by side, each on its own file. A failing test gets a repair step. If it has found a real bug, it’s kept and marked as one.</p>
+  <p><b>As unit tests,</b> up to four agents work in parallel, each on its own file. A failing test gets a repair step. If it has found a real bug, it’s kept and marked as one.</p>
   <p>A browser or API case passes only if every expected result was seen. Each browser run is saved as a Playwright script that a developer can replay, and a failed check can go straight to the bug agent.</p>
+  
   <p class="with"><b>Built with</b> Python, OpenHands, Model Context Protocol, Playwright, Jest, pytest, Inspect AI</p>
   </article>
   <a class="next" href="network.html"><span>Next</span><strong>A private AWS network</strong></a>

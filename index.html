@@ -8,14 +8,15 @@
 <meta property="og:title" content="Manche Umesh, Lead Engineer">
 <meta property="og:description" content="Manche Umesh is a Lead Engineer building AI agents and the systems behind them. Based in Hyderabad, open to remote work.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2452d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="harness.css">
 <script src="harness.js" defer></script>
-<script src="site.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -31,13 +32,13 @@
 <section class="hero">
   <h1>I’m Manche Umesh, a Lead Engineer building AI agents and the systems behind them.</h1>
   <div>
-    <p>At Refactor Academy I built the agent harness that answers questions developers used to get. I’m also a core developer on Skill IQ, our AI interviewer and coach.</p>
+    <p>At Refactor Academy I built an agent harness that works with live data. Ask a question and it answers from that data. It can build presentations, documents and spreadsheets, and edit them when you want changes. I’m also a core developer on Skill IQ, our AI interview platform.</p>
     <p class="go"><a class="btn" href="mailto:umesh.manche07@gmail.com">Email me</a><a class="btn ghost" href="https://docs.google.com/document/d/1xhFKeJL1auXqKUXaZb0eqELoz7cimj9gbU0e627fjP8/export?format=pdf">Download resume</a><a class="btn ghost" href="https://www.linkedin.com/in/manche-umesh">LinkedIn</a></p>
   </div>
 </section>
 
 <section class="work" id="work" aria-label="Selected work">
-  <a class="tile" id="t-harness" href="harness.html" data-open="harness">
+  <div class="tile" id="harness">
     <div class="art harness" aria-hidden="true"><div class="hx done" data-hx>
   <div class="hx-loop">
     <p class="hx-h"><b>The harness</b><span>Runs the loop and controls access, approvals and cost</span></p>
@@ -64,9 +65,14 @@
     </svg>
   </div>
 </div></div>
-    <div class="cap"><strong>An agent harness that builds its own tools</strong><span>Ask in plain words and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.<em>What it can do</em></span></div>
-  </a>
-  <a class="tile" id="t-skilliq" href="skilliq.html" data-open="skilliq">
+    <div class="cap">
+      <h2><a href="harness.html">An agent harness that builds its own tools</a></h2>
+      <p>I designed and built this harness, the system that connects an AI model to live data and tools. Ask in natural language and it replies with an answer, slides, a PDF or a spreadsheet. Ask for a change and it edits the file rather than starting over.</p>
+      <ul><li><b>Loads only the tools it needs</b>Tools live in their own repo. The model starts with a few and searches for the rest, so its context stays small.</li><li><b>Builds the ones it’s missing</b>A developer describes a tool. The harness writes it with a test and opens a pull request for review.</li><li><b>Stays within its limits</b>Every project is kept separate, queries are <span style="white-space: nowrap">read-only</span>, and a change to data waits for approval.</li><li><b>Improves from feedback</b>People rate its replies and say what they expected. Developers can turn that into evals, which check the fix.</li></ul>
+      <span class="btn cue" aria-hidden="true">How it works</span>
+    </div>
+  </div>
+  <div class="tile" id="skilliq">
     <div class="art skilliq" aria-hidden="true"><div class="iq"><div class="side in">
   <p class="nm"><b>AI Interviewer</b>Runs any kind of interview</p>
   <ul class="kinds"><li style="--n:0">Hiring</li><li style="--n:1">Visa</li><li style="--n:2">Case study</li></ul>
@@ -75,92 +81,62 @@
   <div class="res"><p class="rh"><b>Report</b><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14"/><path d="M8 14.5l4 4 8-9"/></svg></p>
     <p class="mk"><span>Communication</span><i style="--w:84%"></i></p><p class="mk"><span>Reasoning</span><i style="--w:66%"></i></p><p class="mk"><span>Knowledge</span><i style="--w:75%"></i></p>
     <p class="ft">Then a person decides</p></div></div><div class="side co">
-  <p class="nm"><b>AI Coach</b>Trains employees through practice</p>
+  <p class="nm"><b>AI Coach</b>Trains employees through role-play</p>
   <ul class="kinds"><li style="--n:0">Sales pitch</li><li style="--n:1">Complaint</li><li style="--n:2">Patient care</li></ul>
   <div class="say"><p style="--n:0"><i>The AI plays a customer</i>Another company is cheaper. Why choose you?</p><p style="--n:1"><i>The AI plays a customer</i>This is the third time I have called.</p><p style="--n:2"><i>The AI plays a patient</i>Why do I need another blood test?</p></div>
   <p class="ans">Employee<svg class="wv" viewBox="0 0 108 28" aria-hidden="true"><path class="wave" style="--i:0" d="M5 9v10"/><path class="wave" style="--i:1" d="M14 4v20"/><path class="wave" style="--i:2" d="M23 7v14"/><path class="wave" style="--i:3" d="M32 2v24"/><path class="wave" style="--i:4" d="M41 8v12"/><path class="wave" style="--i:5" d="M50 1v26"/><path class="wave" style="--i:6" d="M59 6v16"/><path class="wave" style="--i:7" d="M68 3v22"/><path class="wave" style="--i:8" d="M77 10v8"/><path class="wave" style="--i:9" d="M86 5v18"/><path class="wave" style="--i:10" d="M95 2v24"/><path class="wave" style="--i:11" d="M104 8v12"/></svg></p>
   <div class="res"><p class="rh"><b>Progress</b></p>
     <div class="tries"><u>Ready</u><p><i style="--h:34%"></i><span>1st try</span></p><p><i style="--h:56%"></i><span>2nd try</span></p><p><i style="--h:88%"></i><span>3rd try</span></p></div>
     <p class="ft"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7M15 2v3.8h-3.8"/></svg>Feedback, then another try</p></div></div>
-  <div class="base"><b>One engine runs both</b><ol><li>Asks</li><li>Listens</li><li>Follows up</li><li>Scores</li></ol></div></div></div>
-    <div class="cap"><strong>Skill IQ, an AI interviewer and coach</strong><span>Refactor Academy’s main product. The AI Interviewer can run any kind of interview, from hiring to visas. The AI Coach trains an organisation’s employees through practice.<em>What it can do</em></span></div>
-  </a>
-  <a class="tile" id="t-dev-agents" href="dev-agents.html" data-open="dev-agents">
+  <div class="base"><b>One platform, many possibilities</b><ol><li>Asks</li><li>Listens</li><li>Follows up</li><li>Scores</li></ol></div></div></div>
+    <div class="cap">
+      <h2><a href="skilliq.html">Skill IQ, an AI interviewer and coach</a></h2>
+      <p>I’m a core developer on Skill IQ, Refactor Academy’s main product. It’s an AI interview platform that converses in natural language, in over 10 languages including Indian regional ones. The same platform also trains employees, through the AI Coach.</p>
+      <ul><li><b>AI Interviewer</b>Runs hiring, visa and case study interviews. It asks follow-up questions, scores every answer and writes the report.</li><li><b>AI Coach</b>Plays a customer or a patient so employees can practise first. It scores every attempt, gives feedback and shows managers who is ready.</li></ul>
+      <span class="btn cue" aria-hidden="true">How it works</span>
+    </div>
+  </div>
+  <div class="tile" id="dev-agents">
     <div class="art dev-agents" aria-hidden="true"><svg viewBox="0 0 560 320" aria-hidden="true"><circle cx="56" cy="48" r="13" fill="#e79d1c"/><circle cx="56" cy="104" r="13" fill="#e79d1c"/><circle cx="56" cy="160" r="13" fill="#e79d1c"/><circle cx="56" cy="272" r="13" fill="#e79d1c"/><circle cx="120" cy="48" r="13" fill="#e79d1c"/><circle cx="120" cy="104" r="13" fill="#e79d1c"/><circle cx="120" cy="160" r="13" fill="#e79d1c"/><circle cx="120" cy="216" r="13" fill="#e79d1c"/><circle cx="120" cy="272" r="13" fill="#e79d1c"/><circle cx="184" cy="48" r="13" fill="#e79d1c"/><circle cx="184" cy="160" r="13" fill="#e79d1c"/><circle cx="184" cy="272" r="13" fill="#e79d1c"/><circle cx="248" cy="48" r="13" fill="#e79d1c"/><circle cx="248" cy="104" r="13" fill="#e79d1c"/><circle cx="248" cy="160" r="13" fill="#e79d1c"/><circle cx="248" cy="216" r="13" fill="#e79d1c"/><circle cx="248" cy="272" r="13" fill="#e79d1c"/><circle cx="312" cy="48" r="13" fill="#e79d1c"/><circle cx="312" cy="104" r="13" fill="#e79d1c"/><circle cx="312" cy="160" r="13" fill="#e79d1c"/><circle cx="312" cy="216" r="13" fill="#e79d1c"/><circle cx="312" cy="272" r="13" fill="#e79d1c"/><circle cx="376" cy="48" r="13" fill="#e79d1c"/><circle cx="376" cy="160" r="13" fill="#e79d1c"/><circle cx="376" cy="272" r="13" fill="#e79d1c"/><circle cx="440" cy="48" r="13" fill="#e79d1c"/><circle cx="440" cy="104" r="13" fill="#e79d1c"/><circle cx="440" cy="160" r="13" fill="#e79d1c"/><circle cx="440" cy="272" r="13" fill="#e79d1c"/><circle cx="504" cy="48" r="13" fill="#e79d1c"/><circle cx="504" cy="104" r="13" fill="#e79d1c"/><circle cx="504" cy="160" r="13" fill="#e79d1c"/><circle cx="504" cy="216" r="13" fill="#e79d1c"/><circle cx="504" cy="272" r="13" fill="#e79d1c"/><path class="trace" pathLength="100" d="M56 216L184 216L184 104L376 104L376 216L440 216" fill="none" stroke="#3a2500" stroke-width="6" stroke-linejoin="round"/><circle cx="56" cy="216" r="15" fill="#3a2500"/><circle cx="184" cy="216" r="15" fill="#3a2500"/><circle cx="184" cy="104" r="15" fill="#3a2500"/><circle cx="376" cy="104" r="15" fill="#3a2500"/><circle cx="376" cy="216" r="15" fill="#3a2500"/><circle cx="440" cy="216" r="15" fill="#e79d1c"/><circle class="found" cx="440" cy="216" r="25" fill="#f2452d"/></svg></div>
-    <div class="cap"><strong>Agents for bugs and testing</strong><span>One traces a bug through 45 repos and plans the fix. The other plans and runs the tests for a new feature.<em>What they can do</em></span></div>
-  </a>
-  <a class="tile" id="t-network" href="network.html" data-open="network">
+    <div class="cap">
+      <h2><a href="dev-agents.html">Agents for bugs and testing</a></h2>
+      <p>I designed and built these two agents, which run inside the harness. One finds the root cause of a bug, and the other tests new features. They work on cloned repos and the staging environment, never production.</p>
+      <ul><li><b>The bug agent</b>Traces a bug through 45 repos, from one service to the next. It gives the root cause, the evidence and a plan for the fix.</li><li><b>The testing agent</b>Reads a pull request and plans the tests. Once the developer approves the plan, it runs them in a browser, through the API or as unit tests.</li></ul>
+      <span class="btn cue" aria-hidden="true">How it works</span>
+    </div>
+  </div>
+  <div class="tile" id="network">
     <div class="art network" aria-hidden="true"><svg viewBox="0 0 560 320" aria-hidden="true"><rect x="104" y="40" width="240" height="240" rx="44" fill="#0a3b49" stroke="#8ad3d6" stroke-width="3"/><path d="M288 160H420M420 160L516 70M420 160H516M420 160L516 250" stroke="#8ad3d6" stroke-width="3" fill="none"/><circle cx="160" cy="96" r="17" fill="#c8f0ed"/><circle cx="160" cy="160" r="17" fill="#c8f0ed"/><circle cx="160" cy="224" r="17" fill="#c8f0ed"/><circle cx="224" cy="96" r="17" fill="#c8f0ed"/><circle cx="224" cy="160" r="17" fill="#c8f0ed"/><circle cx="224" cy="224" r="17" fill="#c8f0ed"/><circle cx="288" cy="96" r="17" fill="#c8f0ed"/><circle cx="288" cy="160" r="17" fill="#c8f0ed"/><circle cx="288" cy="224" r="17" fill="#c8f0ed"/><circle class="pulse" r="6" fill="#fff" style="offset-path:path('M288 160H420L516 70');--t:0s"/><circle class="pulse" r="6" fill="#fff" style="offset-path:path('M288 160H420H516');--t:1.3s"/><circle class="pulse" r="6" fill="#fff" style="offset-path:path('M288 160H420L516 250');--t:2.6s"/><circle cx="420" cy="160" r="27" fill="#f2452d"/><circle cx="516" cy="70" r="17" fill="#0d4a5a" stroke="#c8f0ed" stroke-width="3"/><circle cx="516" cy="160" r="17" fill="#0d4a5a" stroke="#c8f0ed" stroke-width="3"/><circle cx="516" cy="250" r="17" fill="#0d4a5a" stroke="#c8f0ed" stroke-width="3"/><circle class="knock" cx="82" cy="84" r="9" fill="#8ad3d6" style="--t:0s"/><circle class="knock" cx="82" cy="142" r="9" fill="#8ad3d6" style="--t:1.7s"/><circle class="knock" cx="82" cy="196" r="9" fill="#8ad3d6" style="--t:0.8s"/><circle class="knock" cx="82" cy="244" r="9" fill="#8ad3d6" style="--t:2.5s"/></svg></div>
-    <div class="cap"><strong>A private AWS network</strong><span>Services and databases stay off the public internet, and key outside services accept only one address.<em>What it does</em></span></div>
-  </a>
-  <a class="tile" id="t-sign-in" href="sign-in.html" data-open="sign-in">
+    <div class="cap">
+      <h2><a href="network.html">A private AWS network</a></h2>
+      <p>I led the move to a private AWS network. Services and databases run in private subnets, and web traffic comes in only through a load balancer. Calls to MongoDB Atlas, Redis and OpenAI go out through a self-hosted VPN with a static IP. Those services accept only that IP, so a leaked key fails anywhere else.</p>
+      
+      <span class="btn cue" aria-hidden="true">How it works</span>
+    </div>
+  </div>
+  <div class="tile" id="sign-in">
     <div class="art sign-in" aria-hidden="true"><svg viewBox="0 0 560 320" aria-hidden="true"><circle class="ring" cx="64" cy="122" r="23" pathLength="100" style="--i:0;--a:0deg"/><circle class="ring" cx="136" cy="122" r="23" pathLength="100" style="--i:1;--a:67deg"/><circle class="ring" cx="208" cy="122" r="23" pathLength="100" style="--i:2;--a:134deg"/><circle class="ring" cx="280" cy="122" r="23" pathLength="100" style="--i:3;--a:201deg"/><circle class="ring" cx="352" cy="122" r="23" pathLength="100" style="--i:4;--a:268deg"/><circle class="ring" cx="424" cy="122" r="23" pathLength="100" style="--i:5;--a:335deg"/><circle class="ring" cx="496" cy="122" r="23" pathLength="100" style="--i:6;--a:42deg"/><circle class="ring" cx="64" cy="198" r="23" pathLength="100" style="--i:7;--a:109deg"/><circle class="ring" cx="136" cy="198" r="23" pathLength="100" style="--i:8;--a:176deg"/><circle class="ring" cx="208" cy="198" r="23" pathLength="100" style="--i:9;--a:243deg"/><circle class="ring" cx="280" cy="198" r="23" pathLength="100" style="--i:10;--a:310deg"/><circle class="ring" cx="352" cy="198" r="23" pathLength="100" style="--i:11;--a:17deg"/><circle class="ring" cx="424" cy="198" r="23" pathLength="100" style="--i:12;--a:84deg"/><circle class="ring" cx="496" cy="198" r="23" pathLength="100" style="--i:13;--a:151deg"/></svg></div>
-    <div class="cap"><strong>A safer sign-in</strong><span>Login tokens stay out of reach of scripts on the page, and signing out really ends the session.<em>What it does</em></span></div>
-  </a>
+    <div class="cap">
+      <h2><a href="sign-in.html">A safer sign-in</a></h2>
+      <p>I redesigned how people sign in to Skill IQ after a penetration test. The JWT sits in an HttpOnly cookie, which scripts on the page can’t read, and signing out revokes the session on the server.</p>
+      
+      <span class="btn cue" aria-hidden="true">How it works</span>
+    </div>
+  </div>
 </section>
-<dialog class="sheet" id="s-harness" aria-labelledby="h-harness">
-  <div class="sheet-top harness-c"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="h-harness">An agent harness that builds its own tools</h2></div>
-  <div class="sheet-in">
-    <p>An agent harness is everything around the model: the loop, the tools, the access rules and the memory. This one lets a team ask questions about its own data without waiting on a developer.</p><p>Refactor Academy uses it internally, where the first version cut developer support work by about 90%. The plan is to offer it to clients as an add-on.</p>
-    <h3>What it can do</h3><ul><li><b>Answers questions from live data</b><span>Queries are read-only, and emails, phone numbers and keys are hidden from the model.</span></li><li><b>Reads and makes files</b><span>Attach a PDF, an image or an Office file. Get back slides, a PDF, a document, a spreadsheet or a CSV.</span></li><li><b>Builds the tools it’s missing</b><span>A developer describes one. The harness writes it with a test, then opens a pull request for review.</span></li><li><b>Asks before changing data</b><span>It shows the exact change and waits for a yes.</span></li><li><b>Keeps every project separate</b><span>Each has its own members, chats and data, and a request can reach only its own.</span></li><li><b>Follows access rules</b><span>Policies set who can change data, build tools or manage people. A deny always wins.</span></li></ul>
-    <h3>Built with</h3>
-    <dl><div><dt>The loop</dt><dd>Python, LangGraph, LiteLLM, FastAPI</dd></div><div><dt>The tools</dt><dd>Model Context Protocol</dd></div><div><dt>The app</dt><dd>React, TypeScript, Server-Sent Events</dd></div><div><dt>Testing</dt><dd>Inspect AI</dd></div></dl>
-    <a class="btn" href="harness.html">See how it works</a>
-  </div>
-</dialog>
-<dialog class="sheet" id="s-skilliq" aria-labelledby="h-skilliq">
-  <div class="sheet-top skilliq-c"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="h-skilliq">Skill IQ, an AI interviewer and coach</h2></div>
-  <div class="sheet-in">
-    <p>Skill IQ is one platform with two products, and both hold a real spoken conversation. The AI Interviewer helps an organisation decide about a person. The AI Coach helps its own people get better at their jobs.</p><p>I’m a core developer on it, mostly on the backend.</p><p class="visit"><a href="https://skilliq.co">skilliq.co</a></p>
-    <h3>AI Interviewer</h3><ul><li><b>Runs any kind of interview</b><span>Hiring, visa, case study and more, by voice and in over 10 languages.</span></li><li><b>Follows up on answers</b><span>The next question depends on what was just said.</span></li><li><b>Tests skills too</b><span>Coding tests, multiple-choice assessments and resume scoring.</span></li><li><b>Scores and reports</b><span>Sessions are proctored, every answer is marked, and the team gets one report.</span></li></ul><h3>AI Coach</h3><ul><li><b>Plays the other person</b><span>A customer or a patient, so employees practise the conversation before they have it.</span></li><li><b>Gives feedback every time</b><span>Each attempt gets a score and feedback by skill.</span></li><li><b>Shows progress</b><span>Every attempt is kept, so improvement is easy to see.</span></li><li><b>Tells managers who is ready</b><span>A report shows which skills each person still needs to work on.</span></li></ul>
-    <h3>Built with</h3>
-    <dl><div><dt>Backend</dt><dd>TypeScript, NestJS, OpenAI API</dd></div><div><dt>Data</dt><dd>PostgreSQL, MongoDB, Redis</dd></div><div><dt>Messaging</dt><dd>RabbitMQ, Bull, WebSockets, Server-Sent Events</dd></div><div><dt>Running it</dt><dd>Docker, Kubernetes, AWS, GitHub Actions</dd></div></dl>
-    <a class="btn" href="skilliq.html">See how it works</a>
-  </div>
-</dialog>
-<dialog class="sheet" id="s-dev-agents" aria-labelledby="h-dev-agents">
-  <div class="sheet-top dev-agents-c"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="h-dev-agents">Agents for bugs and testing</h2></div>
-  <div class="sheet-in">
-    <p>Two agents for developers, built into the harness. They work from copies of the code and from staging, never production.</p>
-    <h3>What they can do</h3><ul><li><b>Find the cause of a bug</b><span>The bug agent follows the code from one service to the next.</span></li><li><b>Plan the fix</b><span>The plan gives the cause, the evidence, the files to change and the risks.</span></li><li><b>Back up every claim</b><span>Each file, line and quote in a plan is checked against the real code.</span></li><li><b>Plan tests from a pull request</b><span>The developer corrects the plan in the chat, and nothing runs until they press start.</span></li><li><b>Test in three ways</b><span>In a real browser, through the API or as unit tests.</span></li><li><b>Judge from evidence</b><span>A second model call grades browser and API tests from what was really on screen and sent.</span></li></ul>
-    <h3>Built with</h3>
-    <dl><div><dt>Agents</dt><dd>Python, OpenHands, Model Context Protocol</dd></div><div><dt>Testing</dt><dd>Playwright, Jest, pytest, Inspect AI</dd></div></dl>
-    <a class="btn" href="dev-agents.html">See how it works</a>
-  </div>
-</dialog>
-<dialog class="sheet" id="s-network" aria-labelledby="h-network">
-  <div class="sheet-top network-c"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="h-network">A private AWS network</h2></div>
-  <div class="sheet-in">
-    <p>An AWS setup where services and databases have no public address of their own, so there is less for an attacker to reach.</p>
-    <h3>What it does</h3><ul><li><b>Keeps servers off the internet</b><span>Services and databases sit in private subnets, with no route in from outside.</span></li><li><b>Gives web traffic one way in</b><span>A shared load balancer handles HTTPS, checks that services are healthy and passes requests inside.</span></li><li><b>Limits who can talk to whom</b><span>Security groups decide which machines can connect, and on which ports.</span></li><li><b>Makes a leaked key less useful</b><span>MongoDB Atlas, Redis and OpenAI accept connections from one static IP only.</span></li></ul>
-    <h3>Built with</h3>
-    <dl><div><dt>AWS</dt><dd>VPC, EC2, RDS, Application Load Balancer, security groups</dd></div><div><dt>Access</dt><dd>VPN with a static IP</dd></div><div><dt>Services</dt><dd>Kubernetes</dd></div></dl>
-    <a class="btn" href="network.html">See how it works</a>
-  </div>
-</dialog>
-<dialog class="sheet" id="s-sign-in" aria-labelledby="h-sign-in">
-  <div class="sheet-top sign-in-c"><button type="button" class="x" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button><h2 id="h-sign-in">A safer sign-in</h2></div>
-  <div class="sheet-in">
-    <p>A new way of signing in to Skill IQ, designed after a penetration test. It covers 11 backend services and 7 web apps, and all 14 confirmed findings are closed.</p>
-    <h3>What it does</h3><ul><li><b>Hides the token from the page</b><span>It lives in an HttpOnly cookie, which scripts can’t read.</span></li><li><b>Refuses requests from other sites</b><span>The cookie is sent only from our own site, so another page can’t use it.</span></li><li><b>Moves people between apps</b><span>The next app gets a code that works once and soon expires, never the token.</span></li><li><b>Ends the session for real</b><span>Signing out cancels it on the server, so a copied token stops working.</span></li></ul>
-    <h3>Built with</h3>
-    <dl><div><dt>Sign-in</dt><dd>JWT, HttpOnly cookies, API gateway, Redis</dd></div><div><dt>Security</dt><dd>VAPT remediation, XSS and CSRF protection</dd></div></dl>
-    <a class="btn" href="sign-in.html">See how it works</a>
-  </div>
-</dialog>
 
 <section class="exp" id="experience">
   <h2>Experience</h2>
   <ol>
-    <li><h3>Lead Engineer</h3><p>AI agents, our AWS infrastructure, and critical production issues with clients.</p><time>May 2026 to now</time></li>
-    <li><h3>Senior Software Engineer</h3><p>Scaled services that were failing under load and ran our self-hosted Kubernetes cluster.</p><time>Aug 2025 to Apr 2026</time></li>
-    <li><h3>Associate Software Engineer</h3><p>Backend services with role-based access, payments, notifications and real-time features.</p><time>Jul 2023 to Jul 2025</time></li>
+    <li><h3>Lead Engineer</h3><p>AI agents, AWS infrastructure and critical production issues with clients. Also built a Server-Sent Events gateway that delivers backend updates in real time.</p><time>May 2026 to now</time></li>
+    <li><h3>Senior Software Engineer</h3><p>Scaled microservices that were failing under load, so the platform runs reliably at much higher traffic. Ran the self-hosted Kubernetes cluster, with autoscaling, server hardening and CI/CD.</p><time>Aug 2025 to Apr 2026</time></li>
+    <li><h3>Associate Software Engineer</h3><p>Built multi-tenant backend services with role-based access, payments, notifications and real-time features. Fixed a database connection issue across all microservices that caused recurring failures.</p><time>Jul 2023 to Jul 2025</time></li>
   </ol>
-  <p class="foot">All at Refactor Academy, Bangalore. B.Tech in Information Technology, Aurora’s Technological and Research Institute, 2022.</p>
+  <p class="foot">All at Refactor Academy, Bangalore, with two promotions in three years. B.Tech in Information Technology, Aurora’s Technological and Research Institute, 2022.</p>
 </section>
 
 <section class="tools">
-  <h2>Tools</h2>
+  <h2>Tech stack</h2>
   <dl>
     <div><dt>AI and agents</dt><dd>Python, LangGraph, Model Context Protocol, OpenAI API, LiteLLM, OpenHands, Inspect AI</dd></div>
     <div><dt>Backend and cloud</dt><dd>TypeScript, Node.js, NestJS, PostgreSQL, MongoDB, Redis, RabbitMQ, Docker, Kubernetes, AWS, GitHub Actions</dd></div>

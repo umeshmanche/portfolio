@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>An agent harness that builds its own tools, by Manche Umesh</title>
-<meta name="description" content="Ask in plain words and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.">
+<meta name="description" content="Ask in natural language and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.">
 <meta property="og:title" content="An agent harness that builds its own tools, by Manche Umesh">
-<meta property="og:description" content="Ask in plain words and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.">
+<meta property="og:description" content="Ask in natural language and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f2452d'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="harness.css">
 <script src="harness.js" defer></script>
-<script src="site.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -28,8 +29,7 @@
 </header>
 
 <main class="case">
-  <h1>An agent harness that builds its own tools</h1>
-  <p class="line">Ask in plain words and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.</p>
+  <div class="lead"><h1>An agent harness that builds its own tools</h1><p>An agent harness is everything around the model: the loop, the tools, the access rules and the memory. This one works with a project’s live data. It can answer a question from that data, or turn it into a presentation, a document or a spreadsheet.</p><p>I designed and built it. Refactor Academy uses it internally, and the plan is to offer it to clients as an add-on.</p></div>
   <div class="stage"><p class="runs"><button type="button" data-run="0">Make slides from a file</button><button type="button" data-run="1">Find a fault</button><button type="button" data-run="2">Build a new tool</button><button type="button" data-run="4">Write a PDF report</button></p><div class="art harness"><div class="hx done" data-hx>
   <div class="hx-loop">
     <p class="hx-h"><b>The harness</b><span>Runs the loop and controls access, approvals and cost</span></p>
@@ -56,10 +56,8 @@
     </svg>
   </div>
 </div></div></div>
-  <article><p>An agent harness is everything around the model: the loop, the tools, the access rules and the memory. This one lets a team ask questions about its own data without waiting on a developer.</p><p>Refactor Academy uses it internally, where the first version cut developer support work by about 90%. The plan is to offer it to clients as an add-on.</p>
-  <h2>What it can do</h2>
-  <ul class="can"><li><b>Answers questions from live data</b><span>Queries are read-only, and emails, phone numbers and keys are hidden from the model.</span></li><li><b>Reads and makes files</b><span>Attach a PDF, an image or an Office file. Get back slides, a PDF, a document, a spreadsheet or a CSV.</span></li><li><b>Builds the tools it’s missing</b><span>A developer describes one. The harness writes it with a test, then opens a pull request for review.</span></li><li><b>Asks before changing data</b><span>It shows the exact change and waits for a yes.</span></li><li><b>Keeps every project separate</b><span>Each has its own members, chats and data, and a request can reach only its own.</span></li><li><b>Follows access rules</b><span>Policies set who can change data, build tools or manage people. A deny always wins.</span></li></ul>
-  <h2>How it works</h2>
+  <article>
+  <h2 id="how">How it works</h2>
   <p>The model decides what to do next. The harness checks access, sends the call to the tool server and brings the result back, until there’s an answer. The model never touches a tool or a database itself.</p>
   <figure>
     <svg class="wide" viewBox="0 0 960 590" role="img" aria-labelledby="cap">
@@ -111,13 +109,24 @@
   <h3>Keeping the model’s context small</h3>
   <p>Every tool described to a model takes up room in its context, and too many make it more likely to pick the wrong one. So the model starts with a few core tools and a finder, which brings in up to five more when a question needs them. They’re gone again once the answer is done, so the tool bucket can keep growing.</p>
   <h3>Building a missing tool</h3>
-  <p>The tools live in their own repo, so adding one doesn’t touch the loop. The harness reads how the existing tools are written and follows the same style. The developer agrees up front whether the new tool only reads or also changes data, then reviews and merges it. The harness never merges its own work.</p>
+  <p>The tools live in their own repo, so adding one doesn’t touch the loop. A developer describes the tool, and the harness reads how the existing tools are written and follows the same style. It writes the tool with a test and opens a pull request. The developer agrees up front whether the new tool only reads or also changes data, then reviews and merges it. The harness never merges its own work.</p>
   <h3>Reading long files</h3>
   <p>The model starts with an outline of the file, then reads only the parts it needs. When someone wants a file back, the model decides what goes in it and a tool writes it.</p>
   <h3>Keeping projects apart</h3>
-  <p>Each request carries its project, and the tool server opens only that project’s data, even if the model asks for something else. Access policies work the way they do in AWS IAM, and attach to a person or a group.</p>
+  <p>Every project has its own members, chats and data. Each request carries its project, and the tool server opens only that project’s data, even if the model asks for something else. Access policies work the way they do in AWS IAM, and attach to a person or a group.</p>
   <h3>Handling long jobs</h3>
-  <p>Work that needs a lot of reading goes to sub-agents. They run side by side, can’t change data, and return only what was asked for. Long chats are summarised before they fill the context, and every answer has a step limit and a cost cap.</p>
+  <p>Work that needs a lot of reading goes to sub-agents. They run in parallel, can’t change data, and return only what was asked for. Long chats are summarised before they fill the context, and every answer has a step limit and a cost cap.</p>
+  <h2>How it improves</h2>
+  <p>People can like or dislike any reply. Feedback never changes the agent by itself. It shows developers what to fix, and evals show whether the fix worked.</p>
+  <ol class="steps"><li class="p"><b>Rate the reply</b><i>Person</i><span>A like or a dislike</span></li><li class="p"><b>Explain it</b><i>Person</i><span>What went wrong, and what they expected</span></li><li><b>Save the run</b><i>Harness</i><span>The question, reply, model and tools</span></li><li class="p"><b>Find the cause</b><i>Developer</i><span>From the trace of that run</span></li><li class="p"><b>Add an eval</b><i>Developer</i><span>To catch the same mistake next time</span></li></ol>
+  <h3>Collecting useful feedback</h3>
+  <p>A dislike alone doesn’t say what to fix. So the person can pick a reason, such as wrong data, the wrong tool or a missed part of the question, and write what they expected instead. The harness saves this with the question, the reply, the model and the tools it called, and links it to a trace of every model and tool call in that run.</p>
+  <h3>Finding the pattern</h3>
+  <p>Developers see the most common reasons first, and can filter by agent, reason and date. One dislike leads to one trace. Many with the same reason can point to a weak prompt, a missing tool or the wrong data source.</p>
+  <h3>Checking the fix</h3>
+  <p>Feedback exports as JSON lines, ready to turn into eval cases. The evals run the real model against scripted tools, so they never touch live data. Every run keeps its pass rate, its cost and the cases that failed, so a developer can see what improved and what broke.</p>
+  <h2>What it can do</h2>
+  <ul class="can"><li><b>Answers questions from live data</b><span>Queries are read-only, and PII and keys are masked before they reach the model.</span></li><li><b>Reads, makes and edits files</b><span>Attach a PDF, an image or an Office file. Get back slides, a PDF, a document, a spreadsheet or a CSV, then ask for changes to it.</span></li><li><b>Asks before changing data</b><span>It shows the exact change and waits for approval.</span></li><li><b>Follows access rules</b><span>Policies set who can change data, build tools or manage people. An explicit deny always overrides an allow.</span></li></ul>
   <p class="with"><b>Built with</b> Python, LangGraph, LiteLLM, FastAPI, Model Context Protocol, React, TypeScript, Server-Sent Events, Inspect AI</p>
   </article>
   <a class="next" href="skilliq.html"><span>Next</span><strong>Skill IQ, an AI interviewer and coach</strong></a>
