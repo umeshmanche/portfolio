@@ -1,0 +1,92 @@
+/* The harness picture: dark side is the harness, light side is the tools repo. One bright colour marks what's active. */
+.hx { --dark: #10302b; --node: #21514a; --lite: #dcefe7; --back: #c2e2d5; --mid: #92d2bb; --pop: #ffb84d;
+  position: relative; container-type: inline-size; text-align: left; font-size: 16px; line-height: 1.4; color: var(--dark); }
+.hx p, .hx ul, .hx ol { margin: 0; padding: 0; list-style: none; }
+.hx { display: grid; }
+.hx-loop, .hx-side { display: flex; flex-direction: column; min-width: 0; }
+.hx-loop { background: var(--dark); color: #fff; }
+.hx-h b { display: block; font-size: 23px; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+.hx-h span { display: block; margin-top: 4px; font-size: 15.5px; opacity: .78; text-wrap: pretty; }
+
+/* the loop */
+.hx .hx-q { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 20px; width: fit-content; max-width: 100%; margin-top: 20px; padding: 11px 18px 13px; border-radius: 20px 20px 20px 5px; background: var(--node); }
+.hx-q b { font-size: 14.5px; font-weight: 450; opacity: .8; min-height: 26px; line-height: 26px; }
+.hx-q span { grid-column: 1 / -1; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; font-weight: 550; }
+.hx-file { display: flex; align-items: center; gap: 5px; padding: 3px 11px 3px 8px; border-radius: 9px; background: #fff; color: var(--dark); font-size: 14px; line-height: 20px; font-style: normal; font-weight: 550; }
+.hx-file[hidden] { display: none; }
+.hx .hx-file svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.hx-ring { position: relative; width: min(100%, 392px); margin: auto; }
+.hx-ring > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hx-track, .hx-arc { fill: none; stroke-width: 9; }
+.hx-track { stroke: var(--node); }
+.hx-arc { stroke: var(--pop); stroke-dasharray: 112 248; stroke-linecap: round; rotate: 38deg; transform-origin: 170px 152px; transition: rotate .55s cubic-bezier(.5, 0, .2, 1); }
+.hx.done .hx-arc { stroke-dasharray: 360 0; }
+.hx-node rect { fill: var(--node); stroke: var(--dark); stroke-width: 6; paint-order: stroke; transition: fill .25s; }
+.hx-node text { fill: #fff; font-size: 16px; font-weight: 550; text-anchor: middle; transition: fill .25s; }
+.hx-node.on rect { fill: var(--pop); } .hx-node.on text { fill: var(--dark); }
+.hx-now { position: absolute; inset: 21% 16% 35%; display: grid; align-content: center; justify-items: center; gap: 9px; text-align: center; }
+.hx-now b { font-size: 14.5px; line-height: 1.2; font-weight: 450; opacity: .85; }
+.hx-now p { font-size: 17px; line-height: 1.25; font-weight: 550; text-wrap: balance; min-height: 1.25em; }
+.hx-tray { --s: 37px; display: flex; gap: 5px; }
+.hx .hx-tray svg.hx-t, .hx-slot { flex: none; width: var(--s); height: var(--s); }
+.hx-slot { position: relative; }
+.hx-slot:empty::before { content: ""; position: absolute; inset: 1px; border: 1.5px dashed #ffffff59; border-radius: 10px; }
+.hx-tray .on { --c: var(--pop) !important; }
+.hx-tray .hx-t > rect { transition: fill .25s; }
+.hx-out { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.hx-out > b { font-weight: 450; opacity: .8; font-size: 15.5px; }
+.hx-out ul { display: flex; flex-wrap: wrap; gap: 6px 4px; margin-left: -10px; }
+.hx-out li { padding: 4px 10px; border-radius: 10px; font-weight: 550; font-size: 15.5px; transition: background .3s, color .3s; }
+.hx-out li.on { background: var(--pop); color: var(--dark); }
+
+/* tools */
+.hx-t { --c: #fff; --i: var(--dark); } .hx-t.m { --c: var(--mid); } .hx-t.d { --c: var(--dark); --i: #fff; } .hx-t.n { --c: var(--pop); }
+.hx-t > rect { fill: var(--c); }
+.hx-t > g { fill: none; stroke: var(--i); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hx svg.hx-t { display: block; width: 100%; height: 100%; }
+.hx-fly { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
+
+/* the bucket */
+.hx-side { position: relative; background: var(--lite); }
+.hx .hx-side > :not(.hx-seam) { width: 100%; max-width: 524px; margin-inline: auto; }
+.hx .hx-side > .hx-bucket { max-width: 460px; height: auto; margin-top: 14px; overflow: visible; }
+.hx-back { fill: var(--back); }
+.hx-line { fill: none; stroke: var(--dark); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.hx-pile .gone > rect { fill: none; stroke: var(--dark); stroke-opacity: .45; stroke-width: 2; stroke-dasharray: 6 6; } .hx-pile .gone > g { opacity: 0; }
+.hx-pile .none { opacity: 0 !important; }
+.hx-pile .hx-t { transition: opacity .3s; }
+.hx-pile.searching .hx-t:not(.hit):not(.gone) { opacity: .38; }
+.hx-pile .hit:not(.gone) { --c: var(--pop); }
+.hx-seam { position: absolute; z-index: 2; left: 0; top: 66%; translate: -50% -50%; padding: 6px 14px; border-radius: 18px; background: #fff; color: var(--dark); font-size: 15px; font-weight: 600; }
+
+/* the builder: four steps, and a line that drops from the last one into the bucket */
+.hx-build { --w: 83%; --z: 46px; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); }
+.hx .hx-side > .hx-build { width: var(--w); max-width: calc(524px * .83); margin-top: 18px; margin-inline: max(0px, (100% - 524px) / 2) auto; }
+.hx-build::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; bottom: calc(var(--z) / 2 - 2.5px); height: 5px; background: var(--dark); }
+.hx-build li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hx-build b { font-weight: 600; line-height: 1.25; } .hx-build span { font-size: 14px; line-height: 1.25; opacity: .78; text-wrap: balance; }
+.hx .hx-build svg.hx-t { width: var(--z); height: var(--z); margin-top: auto; overflow: visible; }
+.hx-build li > span { margin-bottom: 9px; }
+.hx-build rect { stroke: var(--lite); stroke-width: 8; paint-order: stroke; transition: fill .3s; }
+.hx-build li.was .hx-t { --c: var(--mid); --i: var(--dark); } .hx-build li.on .hx-t { --c: var(--pop); --i: var(--dark); }
+.hx .hx-side > .hx-h2 { position: relative; box-sizing: border-box; margin-top: 24px; padding-right: 32%; }
+.hx-h2 em { font-style: normal; font-weight: 600; white-space: nowrap; }
+.hx .hx-h2 em svg.hx-t { display: inline-block; width: 21px; height: 21px; margin-right: 5px; vertical-align: -5px; }
+.hx-h2::after { content: ""; position: absolute; left: calc(83% * .875 - 2.5px); top: -24px; bottom: -4px; width: 5px; background: var(--dark); }
+
+/* .art gives the container its width; two columns when there's room */
+.hx-loop { padding: 24px 20px 22px; gap: 0; } .hx-side { padding: 44px 20px 24px; }
+.hx-ring { margin-block: 20px 12px; }
+.hx-seam { left: 50%; top: 0; }
+@media (min-width: 1100px) {
+  .hx { grid-template-columns: 1fr 1.16fr; }
+  .hx-loop { padding: 32px 34px 28px; } .hx-side { padding: 32px 40px 34px 56px; }
+  .hx-ring { margin: auto; } .hx-seam { left: 0; top: 69%; }
+}
+@media (max-width: 520px) {
+  .hx-ring { width: min(100%, 330px); }
+  .hx-q span { min-height: 2.6em; }
+  .hx-now { inset: 20% 15% 36%; gap: 6px; } .hx-now b { font-size: 14px; } .hx-now p { font-size: 15.5px; line-height: 1.2; } .hx-tray { --s: 32px; }
+  .hx-build { --w: 87%; --z: 40px; } .hx-build b { font-size: 14.5px; } .hx-build span { font-size: 13px; }
+  .hx-h2::after { left: calc(87% * .875 - 2.5px); } .hx .hx-side > .hx-h2 { padding-right: 28%; }
+}
