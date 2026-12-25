@@ -66,9 +66,9 @@
   </div>
 </div></div>
     <div class="cap">
-      <h2><a href="harness.html">An agent harness that builds its own tools</a></h2>
+      <h2><a href="harness.html">An agent harness that drafts its own tools</a></h2>
       <p>I designed and built this harness, the system that connects an AI model to live data and tools. Ask in natural language and it replies with an answer, slides, a PDF or a spreadsheet. Ask for a change and it edits the file rather than starting over.</p>
-      <ul><li><b>Loads only the tools it needs</b>Tools live in their own repo. The model starts with a few and searches for the rest, so its context stays small.</li><li><b>Builds the ones it’s missing</b>A developer describes a tool. The harness writes it with a test and opens a pull request for review.</li><li><b>Stays within its limits</b>Every project is kept separate, queries are <span style="white-space: nowrap">read-only</span>, and a change to data waits for approval.</li><li><b>Improves from feedback</b>People rate its replies and say what they expected. Developers can turn that into evals, which check the fix.</li></ul>
+      <ul><li><b>Loads only the tools it needs</b>Tools live in their own repo. The model starts with a few and searches for the rest, so its context stays small.</li><li><b>Drafts the ones it’s missing</b>A developer describes a tool. The harness writes it with a test and opens a pull request for review.</li><li><b>Stays within its limits</b>Every project is kept separate, queries are <span style="white-space: nowrap">read-only</span>, and a change to data waits for approval.</li><li><b>Improves from feedback</b>People rate its replies and say what they expected. Each rating is saved with the full run, so a developer can trace the cause.</li></ul>
       <span class="btn cue" aria-hidden="true">How it works</span>
     </div>
   </div>
@@ -138,7 +138,7 @@
 <section class="tools">
   <h2>Tech stack</h2>
   <dl>
-    <div><dt>AI and agents</dt><dd>Python, LangGraph, Model Context Protocol, OpenAI API, LiteLLM, OpenHands, Inspect AI</dd></div>
+    <div><dt>AI and agents</dt><dd>Python, FastAPI, LangGraph, Model Context Protocol, OpenAI API, LiteLLM, OpenHands, Inspect AI</dd></div>
     <div><dt>Backend and cloud</dt><dd>TypeScript, Node.js, NestJS, PostgreSQL, MongoDB, Redis, RabbitMQ, Docker, Kubernetes, AWS, GitHub Actions</dd></div>
   </dl>
 </section>

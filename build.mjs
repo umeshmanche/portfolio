@@ -34,7 +34,7 @@ const signArt = () => {
 };
 
 const work = [
-  { id: 'harness', art: hx, title: 'An agent harness that builds its own tools', line: 'Ask in natural language and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.' },
+  { id: 'harness', art: hx, title: 'An agent harness that drafts its own tools', line: 'Ask in natural language and get back an answer or a finished file. It loads only the tools a question needs, and can write a missing one for a developer to approve.' },
   { id: 'skilliq', art: iq, title: 'Skill IQ, an AI interviewer and coach', line: 'Refactor Academy\'s main product, an AI interview platform that converses in natural language. Its AI Coach trains employees through role-play.', site: 'skilliq.co' },
   { id: 'dev-agents', art: devArt(), title: 'Agents for bugs and testing', line: 'One traces a bug through 45 repos and plans the fix. The other plans and runs the tests for a new feature.' },
   { id: 'network', art: networkArt(), title: 'A private AWS network', line: 'Services and databases run in private subnets, and calls to key outside services go through a self-hosted VPN with a static IP.' },
@@ -99,9 +99,9 @@ const home = {
   harness: {
     about: `I designed and built this harness, the system that connects an AI model to live data and tools. Ask in natural language and it replies with an answer, slides, a PDF or a spreadsheet. Ask for a change and it edits the file rather than starting over.`,
     points: [['Loads only the tools it needs', 'Tools live in their own repo. The model starts with a few and searches for the rest, so its context stays small.'],
-      ['Builds the ones it\'s missing', 'A developer describes a tool. The harness writes it with a test and opens a pull request for review.'],
+      ['Drafts the ones it\'s missing', 'A developer describes a tool. The harness writes it with a test and opens a pull request for review.'],
       ['Stays within its limits', 'Every project is kept separate, queries are <span style="white-space: nowrap">read-only</span>, and a change to data waits for approval.'],
-      ['Improves from feedback', 'People rate its replies and say what they expected. Developers can turn that into evals, which check the fix.']] },
+      ['Improves from feedback', 'People rate its replies and say what they expected. Each rating is saved with the full run, so a developer can trace the cause.']] },
   skilliq: {
     about: `I'm a core developer on Skill IQ, Refactor Academy's main product. It's an AI interview platform that converses in natural language, in over 10 languages including Indian regional ones. The same platform also trains employees, through the AI Coach.`,
     points: [['AI Interviewer', 'Runs hiring, visa and case study interviews. It asks follow-up questions, scores every answer and writes the report.'],
@@ -137,7 +137,7 @@ const detail = {
       ['Tells managers who is ready', 'A report shows which skills each person still needs to work on.']] },
     used: [['Backend', 'TypeScript, NestJS, OpenAI API'], ['Data', 'PostgreSQL, MongoDB, Redis'], ['Messaging', 'RabbitMQ, Bull, WebSockets, Server-Sent Events'], ['Running it', 'Docker, Kubernetes, AWS, GitHub Actions']] },
   'dev-agents': {
-    sum: `<p>Two agents for developers, built into the harness. One finds the root cause of a bug and plans the fix. The other plans and runs the tests for a new feature. They work on cloned repos and the staging environment, never production.</p><p>I designed and built both.</p>`,
+    sum: `<p>Two agents for developers, built into the harness. One traces a bug across 45 repos to its root cause and plans the fix. The other plans and runs the tests for a new feature. They work on cloned repos and the staging environment, never production.</p><p>I designed and built both.</p>`,
     used: [['Agents', 'Python, OpenHands, Model Context Protocol'], ['Testing', 'Playwright, Jest, pytest, Inspect AI']] },
   network: {
     sum: `<p>An AWS network where services and databases run in private subnets, and calls to key outside services go through a self-hosted VPN. That keeps the attack surface small.</p><p>I led the work, starting with a review of the full infrastructure.</p>`,
@@ -180,7 +180,7 @@ writeFileSync(`${out}/index.html`, page({
 <section class="tools">
   <h2>Tech stack</h2>
   <dl>
-    <div><dt>AI and agents</dt><dd>Python, LangGraph, Model Context Protocol, OpenAI API, LiteLLM, OpenHands, Inspect AI</dd></div>
+    <div><dt>AI and agents</dt><dd>Python, FastAPI, LangGraph, Model Context Protocol, OpenAI API, LiteLLM, OpenHands, Inspect AI</dd></div>
     <div><dt>Backend and cloud</dt><dd>TypeScript, Node.js, NestJS, PostgreSQL, MongoDB, Redis, RabbitMQ, Docker, Kubernetes, AWS, GitHub Actions</dd></div>
   </dl>
 </section>
@@ -244,6 +244,8 @@ const how = {
   <p>Every tool described to a model takes up room in its context, and too many make it more likely to pick the wrong one. So the model starts with a few core tools and a finder, which brings in up to five more when a question needs them. They're gone again once the answer is done, so the tool bucket can keep growing.</p>
   <h3>Building a missing tool</h3>
   <p>The tools live in their own repo, so adding one doesn't touch the loop. A developer describes the tool, and the harness reads how the existing tools are written and follows the same style. It writes the tool with a test and opens a pull request. The developer agrees up front whether the new tool only reads or also changes data, then reviews and merges it. The harness never merges its own work.</p>
+  <h3>Building a skill</h3>
+  <p>A skill is procedural memory: the steps for handling one kind of task. A command starts a guided chat, where a person explains the process and its cases. The harness drafts the skill and checks that every tool it needs exists. Once the person confirms, it's saved as a draft under a command they choose, and a developer publishes it for everyone else.</p>
   <h3>Reading long files</h3>
   <p>The model starts with an outline of the file, then reads only the parts it needs. When someone wants a file back, the model decides what goes in it and a tool writes it.</p>
   <h3>Keeping projects apart</h3>
@@ -251,14 +253,14 @@ const how = {
   <h3>Handling long jobs</h3>
   <p>Work that needs a lot of reading goes to sub-agents. They run in parallel, can't change data, and return only what was asked for. Long chats are summarised before they fill the context, and every answer has a step limit and a cost cap.</p>
   <h2>How it improves</h2>
-  <p>People can like or dislike any reply. Feedback never changes the agent by itself. It shows developers what to fix, and evals show whether the fix worked.</p>
-  ${steps([['Rate the reply', 'Person', 'A like or a dislike'], ['Explain it', 'Person', 'What went wrong, and what they expected'], ['Save the run', 'Harness', 'The question, reply, model and tools'], ['Find the cause', 'Developer', 'From the trace of that run'], ['Add an eval', 'Developer', 'To catch the same mistake next time']])}
+  <p>People can like or dislike any reply. Feedback never changes the agent by itself. It shows developers what to fix, with the full record of what happened.</p>
+  ${steps([['Rate the reply', 'Person', 'A like or a dislike'], ['Explain it', 'Person', 'What went wrong, and what they expected'], ['Save the run', 'Harness', 'The question, reply, model and tools'], ['Find the cause', 'Developer', 'From the trace of that run'], ['Export it', 'Developer', 'As JSON lines, for eval cases']])}
   <h3>Collecting useful feedback</h3>
   <p>A dislike alone doesn't say what to fix. So the person can pick a reason, such as wrong data, the wrong tool or a missed part of the question, and write what they expected instead. The harness saves this with the question, the reply, the model and the tools it called, and links it to a trace of every model and tool call in that run.</p>
   <h3>Finding the pattern</h3>
   <p>Developers see the most common reasons first, and can filter by agent, reason and date. One dislike leads to one trace. Many with the same reason can point to a weak prompt, a missing tool or the wrong data source.</p>
-  <h3>Checking the fix</h3>
-  <p>Feedback exports as JSON lines, ready to turn into eval cases. The evals run the real model against scripted tools, so they never touch live data. Every run keeps its pass rate, its cost and the cases that failed, so a developer can see what improved and what broke.</p>`,
+  <h3>Testing a change</h3>
+  <p>The harness has its own evals. They run the real model against scripted tools, so they never touch live data. Every run keeps its pass rate, its cost and the cases that failed, so a developer can see what improved and what broke. Feedback exports as JSON lines, so a real mistake can become a new eval case.</p>`,
   skilliq: `<p>Both products run on the same services. Each kind of conversation has its own strategy, which decides what to ask next, so a visa interview doesn't sound like a sales pitch. A new kind of interview needs a new strategy, not a new product.</p>
   <h3>During the conversation</h3>
   <p>When someone answers, the interview service saves it and puts the slow work on a queue. A job picks the next question, which reaches the right person's screen through Redis and a WebSocket.</p>

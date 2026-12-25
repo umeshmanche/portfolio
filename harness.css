@@ -15,7 +15,7 @@
 .hx-file { display: flex; align-items: center; gap: 5px; padding: 3px 11px 3px 8px; border-radius: 9px; background: #fff; color: var(--dark); font-size: 14px; line-height: 20px; font-style: normal; font-weight: 550; }
 .hx-file[hidden] { display: none; }
 .hx .hx-file svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
-.hx-ring { position: relative; width: min(100%, 392px); margin: auto; }
+.hx-ring { position: relative; container-type: inline-size; width: min(100%, 392px); margin: auto; }
 .hx-ring > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hx-track, .hx-arc { fill: none; stroke-width: 9; }
 .hx-track { stroke: var(--node); }
@@ -27,7 +27,7 @@
 .hx-now { position: absolute; inset: 21% 16% 35%; display: grid; align-content: center; justify-items: center; gap: 9px; text-align: center; }
 .hx-now b { font-size: 14.5px; line-height: 1.2; font-weight: 450; opacity: .85; }
 .hx-now p { font-size: 17px; line-height: 1.25; font-weight: 550; text-wrap: balance; min-height: 1.25em; }
-.hx-tray { --s: 37px; display: flex; gap: 5px; }
+.hx-tray { --s: 9cqw; display: flex; gap: 1.4cqw; } /* measured from the ring, so the row never reaches it */
 .hx .hx-tray svg.hx-t, .hx-slot { flex: none; width: var(--s); height: var(--s); }
 .hx-slot { position: relative; }
 .hx-slot:empty::before { content: ""; position: absolute; inset: 1px; border: 1.5px dashed #ffffff59; border-radius: 10px; }
@@ -86,7 +86,7 @@
 @media (max-width: 520px) {
   .hx-ring { width: min(100%, 330px); }
   .hx-q span { min-height: 2.6em; }
-  .hx-now { inset: 20% 15% 36%; gap: 6px; } .hx-now b { font-size: 14px; } .hx-now p { font-size: 15.5px; line-height: 1.2; } .hx-tray { --s: 32px; }
+  .hx-now { inset: 24% 10% 32%; gap: 6px; } .hx-now b { font-size: clamp(12.5px, 4.7cqw, 14.5px); } .hx-now p { font-size: clamp(12.5px, 5.1cqw, 16px); line-height: 1.2; }
   .hx-build { --w: 87%; --z: 40px; } .hx-build b { font-size: 14.5px; } .hx-build span { font-size: 13px; }
   .hx-h2::after { left: calc(87% * .875 - 2.5px); } .hx .hx-side > .hx-h2 { padding-right: 28%; }
 }
